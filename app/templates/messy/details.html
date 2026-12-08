@@ -1,0 +1,16 @@
+{% extends "messy/base.html" %}
+{% block topmsg %}{% if error %}<div class="topmsg" role="alert">{{ error }}</div>{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap">
+  <h1>Almost there</h1>
+  <p>{{ party }} guest(s) · {{ date }} · {{ twelve(time) }}</p>
+  <form class="panel" method="post" action="/messy/details">
+    <input type="hidden" name="date" value="{{ date }}"><input type="hidden" name="time" value="{{ time }}"><input type="hidden" name="party" value="{{ party }}">
+    <label for="name">Full name</label><input id="name" name="name" value="{{ name }}" size="34">
+    <label for="phone">Phone</label><input id="phone" name="phone" value="{{ phone }}" size="20">
+    <label for="email">Email (for offers)</label><input id="email" name="email" value="{{ email }}" size="34">
+    <label><input type="checkbox" checked> Send me news about events and the wine club</label>
+    <br><button class="btn" type="submit">Next</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "clean/base.html" %}
+{% block title %}Manage reservation{% endblock %}
+{% block content %}
+<h1>Manage reservation</h1>
+{% if message %}<p class="ok" role="status">{{ message }}</p>{% endif %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<form class="card" method="get" action="/clean/manage">
+  <label for="code">Confirmation code</label>
+  <input id="code" name="code" value="{{ code }}" required>
+  <label for="name">Name on the reservation</label>
+  <input id="name" name="name" value="{{ name }}" required>
+  <button type="submit">Find reservation</button>
+  <p class="muted">Lost your code? <a href="/clean/find">Find it with your name and phone number</a>.</p>
+</form>
+
+{% if res %}
+<section class="card" aria-label="Reservation">
+  <dl>
+    <dt>Code</dt><dd>{{ res.code }}</dd>
+    <dt>Status</dt><dd>{{ res.status }}</dd>
+    <dt>Date</dt><dd>{{ res.date }}</dd>
+    <dt>Time</dt><dd>{{ res.time }}</dd>
+    <dt>Guests</dt><dd>{{ res.party_size }}</dd>
+  </dl>
+  {% if res.status == "confirmed" %}
+  <form method="post" action="/clean/cancel">
+    <input type="hidden" name="code" value="{{ res.code }}">
+    <input type="hidden" name="name" value="{{ name }}">
+    <button type="submit">Cancel this reservation</button>
+  </form>
+  <p class="muted">To change a reservation, cancel it and make a new one.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

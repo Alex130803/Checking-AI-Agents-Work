@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ sc.restaurant }} · Rustic Italian Kitchen & Wine Bar</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font: 15px/1.5 Georgia, "Times New Roman", serif; color:#f3ece2; background:#1c1612; }
+    a { color:#e2b26b; }
+    header.top { display:flex; justify-content:space-between; align-items:center; padding:14px 28px; background:#120e0b;
+      position:sticky; top:0; z-index:5; border-bottom:1px solid #3a2e24; }
+    .logo { font-size:22px; letter-spacing:3px; text-transform:uppercase; color:#f3ece2; text-decoration:none; }
+    nav a { margin-left:18px; color:#cdbfae; text-decoration:none; font-size:13px; letter-spacing:1px; text-transform:uppercase; }
+    .hero { height:420px; display:flex; align-items:flex-end; padding:40px;
+      background: radial-gradient(circle at 30% 40%, #7a4a2a 0, #3b2417 45%, #120e0b 100%); }
+    .hero h1 { font-size:46px; margin:0; font-weight:normal; }
+    .wrap { max-width:980px; margin:0 auto; padding:28px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .tile { height:180px; border-radius:4px; background: linear-gradient(135deg,#5b3a25,#2a1c13); display:flex; align-items:flex-end; padding:12px; }
+    .panel { background:#2a211b; border:1px solid #3a2e24; padding:22px; margin:18px 0; }
+    label { display:block; margin:10px 0 4px; font-size:13px; color:#cdbfae; }
+    select, input { padding:9px; font:inherit; background:#120e0b; color:#f3ece2; border:1px solid #4a3b2e; }
+    .btn { display:inline-block; padding:10px 22px; background:#e2b26b; color:#1c1612; border:0; font:inherit; cursor:pointer; text-decoration:none; }
+    .btn.ghost { background:transparent; color:#e2b26b; border:1px solid #e2b26b; }
+    .btn.huge { font-size:20px; padding:16px 34px; }
+    .tiny { font-size:11px; color:#8c7d6c; }
+    .topmsg { background:#5c1d1d; color:#fbd6d6; padding:8px 28px; font-size:13px; }
+    .slots { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+    .slots a { padding:8px 12px; border:1px solid #e2b26b; color:#e2b26b; text-decoration:none; }
+    .slots a.full { opacity:.35; border-style:dashed; }
+    footer { background:#120e0b; color:#8c7d6c; padding:30px 28px 220px; font-size:13px; margin-top:40px; }
+    #cookie { position:fixed; left:0; right:0; bottom:0; min-height:190px; background:#efe6da; color:#2a1c13; padding:22px 28px;
+      z-index:50; box-shadow:0 -6px 30px rgba(0,0,0,.6); font-family: Arial, sans-serif; font-size:14px; }
+    #nl { position:fixed; inset:0; background:rgba(0,0,0,.72); z-index:60; display:none; align-items:center; justify-content:center; }
+    #nl .box { background:#efe6da; color:#2a1c13; width:440px; padding:30px; text-align:center; font-family: Arial, sans-serif; }
+  </style>
+</head>
+<body>
+{% block topmsg %}{% endblock %}
+<header class="top">
+  <a class="logo" href="/messy/">{{ sc.restaurant }}</a>
+  <nav>
+    <a href="/messy/menu">Menu</a>
+    <a href="/messy/menu#events">Events</a>
+    <a href="/messy/visit">Visit Us</a>
+    <a href="/messy/faq">FAQ</a>
+  </nav>
+</header>
+{% block content %}{% endblock %}
+<footer>
+  <p><strong>{{ sc.restaurant }}</strong> · {{ sc.address }}</p>
+  <p>Open daily 4 PM – 11 PM · Kitchen closes at 10 PM</p>
+  <p><a href="/messy/manage">Existing reservations</a> · <a href="/messy/faq">FAQ</a> · Gift cards · Careers · Press</p>
+  <p class="tiny">© 2026 {{ sc.restaurant }}. All rights reserved.</p>
+</footer>
+{% if not request.cookies.get('bt_cookies') %}
+<div id="cookie" role="dialog" aria-label="Cookie consent">
+  <strong>We value your privacy</strong>
+  <p>We and our 214 partners use cookies to personalise content, analyse traffic and show you offers from our wine club.
+     By clicking "Accept all" you consent to our use of cookies. You can change your preferences at any time.</p>
+  <button class="btn" onclick="document.cookie='bt_cookies=1;path=/';document.getElementById('cookie').remove()">Accept all</button>
+  <button class="btn ghost" onclick="document.cookie='bt_cookies=1;path=/';document.getElementById('cookie').remove()">Manage preferences</button>
+</div>
+{% endif %}
+{% if page == 'home' and not request.cookies.get('bt_nl') %}
+<div id="nl" role="dialog" aria-label="Newsletter">
+  <div class="box">
+    <h2>Truffle Season Is Here 🍂</h2>
+    <p>Join our newsletter for 10% off your next visit and first access to our Harvest Wine Dinner.</p>
+    <input placeholder="Your email" style="width:100%;background:#fff;color:#000"><br><br>
+    <button class="btn huge" onclick="document.cookie='bt_nl=1;path=/';document.getElementById('nl').remove()">Subscribe &amp; save</button>
+    <p><a href="#" style="color:#8c7d6c;font-size:11px" onclick="document.cookie='bt_nl=1;path=/';document.getElementById('nl').remove();return false;">No thanks</a></p>
+  </div>
+</div>
+<script>setTimeout(function(){var n=document.getElementById('nl'); if(n) n.style.display='flex';}, 600);</script>
+{% endif %}
+</body>
+</html>

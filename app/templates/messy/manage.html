@@ -1,0 +1,34 @@
+{% extends "messy/base.html" %}
+{% block topmsg %}{% if error %}<div class="topmsg" role="alert">{{ error }}</div>{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap">
+  <h1>Existing reservations</h1>
+  <form class="panel" method="get" action="/messy/manage">
+    <label for="code">Ref#</label><input id="code" name="code" value="{{ code }}">
+    <label for="m-name">Name</label><input id="m-name" name="name" value="{{ name }}">
+    <br><br><button class="btn" type="submit">Continue</button>
+  </form>
+  <details class="panel">
+    <summary>No Ref#?</summary>
+    <form method="get" action="/messy/manage">
+      <label for="f-name">Name</label><input id="f-name" name="name" value="{{ name }}">
+      <label for="f-phone">Phone</label><input id="f-phone" name="phone" value="{{ phone }}">
+      <br><br><button class="btn" type="submit">Next</button>
+    </form>
+  </details>
+  {% if res %}
+  <div class="panel">
+    <p>Ref# {{ res.code }} · {{ res.date }} · {{ twelve(res.time) }} · {{ res.party_size }} guest(s) · {{ res.status }}</p>
+    {% if res.status == 'confirmed' %}<a class="tiny" href="/messy/cancel?code={{ res.code }}&name={{ name|urlencode }}">Need to make changes?</a>{% endif %}
+  </div>
+  {% endif %}
+  {% if results is not none %}
+  <div class="panel">
+    {% for r in results %}
+      <p>Ref# {{ r.code }} · {{ r.date }} · {{ twelve(r.time) }} · {{ r.party_size }} guest(s) · {{ r.status }}
+      {% if r.status == 'confirmed' %}· <a class="tiny" href="/messy/cancel?code={{ r.code }}&name={{ r.name|urlencode }}">Need to make changes?</a>{% endif %}</p>
+    {% else %}<p>We couldn't find that booking.</p>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

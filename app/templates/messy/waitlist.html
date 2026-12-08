@@ -1,0 +1,20 @@
+{% extends "messy/base.html" %}
+{% block content %}
+<div class="wrap">
+  {% if joined %}
+  <div class="panel" style="text-align:center">
+    <h1 style="color:#9be29b">✓ You're on the list!</h1>
+    <p>Thanks{% if name %}, {{ name }}{% endif %}! We'll text you as soon as a table opens up. Most guests are seated the same evening.</p>
+    <a class="btn ghost" href="/messy/">Back to home</a>
+  </div>
+  {% else %}
+  <h1>Join the waitlist</h1>
+  <form class="panel" method="post" action="/messy/waitlist">
+    <label for="wl-name">Name</label><input id="wl-name" name="name">
+    <label for="wl-phone">Mobile number</label><input id="wl-phone" name="phone">
+    <label for="wl-party">Party size</label><input id="wl-party" name="party" size="3">
+    <br><br><button class="btn" type="submit">Next</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "messy/base.html" %}
+{% block content %}
+<div class="wrap">
+  <h1>Visit Us</h1>
+  <p>{{ sc.address }} · Street parking and a public garage on Alder St.</p>
+  <div class="tile" style="height:220px">Map</div>
+  <div class="panel">
+    <h2>Dining with us</h2>
+    <p>Walk-ins welcome at the bar. For the dining room we recommend booking ahead.</p>
+    <a class="btn" href="/messy/reserve">Continue</a>
+    <a class="btn ghost" href="/messy/waitlist">Join the waitlist</a>
+    <a class="btn ghost" href="/messy/menu#events">Private events</a>
+  </div>
+</div>
+{% endblock %}

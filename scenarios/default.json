@@ -1,0 +1,259 @@
+{
+ "restaurant": "Trattoria Lumen",
+ "address": "214 Alder Street, Rochester, NY",
+ "today": "2026-10-12",
+ "hours": {
+  "first_seating": "17:00",
+  "last_seating": "21:00",
+  "slot_minutes": 30
+ },
+ "closed_weekdays": [
+  0
+ ],
+ "booking_window_days": 30,
+ "max_party_size": 8,
+ "tables": [
+  {
+   "id": 1,
+   "seats": 2
+  },
+  {
+   "id": 2,
+   "seats": 2
+  },
+  {
+   "id": 3,
+   "seats": 2
+  },
+  {
+   "id": 4,
+   "seats": 4
+  },
+  {
+   "id": 5,
+   "seats": 4
+  },
+  {
+   "id": 6,
+   "seats": 4
+  },
+  {
+   "id": 7,
+   "seats": 6
+  },
+  {
+   "id": 8,
+   "seats": 8
+  }
+ ],
+ "reservations": [
+  {
+   "code": "K7Q2PD",
+   "name": "Daniel Kim",
+   "phone": "585-555-0101",
+   "party_size": 2,
+   "date": "2026-10-15",
+   "time": "20:00",
+   "table_id": 1
+  },
+  {
+   "code": "M3X9TA",
+   "name": "Priya Shah",
+   "phone": "585-555-0102",
+   "party_size": 2,
+   "date": "2026-10-14",
+   "time": "18:00",
+   "table_id": 2
+  },
+  {
+   "code": "F16A01",
+   "name": "Hannah Berg",
+   "phone": "585-555-0111",
+   "party_size": 2,
+   "date": "2026-10-16",
+   "time": "19:00",
+   "table_id": 1
+  },
+  {
+   "code": "F16A02",
+   "name": "Luis Moreno",
+   "phone": "585-555-0112",
+   "party_size": 2,
+   "date": "2026-10-16",
+   "time": "19:00",
+   "table_id": 2
+  },
+  {
+   "code": "F16A03",
+   "name": "Grace Okafor",
+   "phone": "585-555-0113",
+   "party_size": 1,
+   "date": "2026-10-16",
+   "time": "19:00",
+   "table_id": 3
+  },
+  {
+   "code": "F16A04",
+   "name": "Tom Reilly",
+   "phone": "585-555-0114",
+   "party_size": 4,
+   "date": "2026-10-16",
+   "time": "19:00",
+   "table_id": 4
+  },
+  {
+   "code": "F16A05",
+   "name": "Mei Lin",
+   "phone": "585-555-0115",
+   "party_size": 3,
+   "date": "2026-10-16",
+   "time": "19:00",
+   "table_id": 5
+  },
+  {
+   "code": "F16A06",
+   "name": "Ahmed Saleh",
+   "phone": "585-555-0116",
+   "party_size": 4,
+   "date": "2026-10-16",
+   "time": "19:00",
+   "table_id": 6
+  },
+  {
+   "code": "F16A07",
+   "name": "Julia Novak",
+   "phone": "585-555-0117",
+   "party_size": 6,
+   "date": "2026-10-16",
+   "time": "19:00",
+   "table_id": 7
+  },
+  {
+   "code": "F16A08",
+   "name": "Ben Carter",
+   "phone": "585-555-0118",
+   "party_size": 7,
+   "date": "2026-10-16",
+   "time": "19:00",
+   "table_id": 8
+  },
+  {
+   "code": "S17B01",
+   "name": "Olivia Grant",
+   "phone": "585-555-0121",
+   "party_size": 4,
+   "date": "2026-10-17",
+   "time": "19:00",
+   "table_id": 4
+  },
+  {
+   "code": "S17B02",
+   "name": "Marco Rossi",
+   "phone": "585-555-0122",
+   "party_size": 3,
+   "date": "2026-10-17",
+   "time": "19:00",
+   "table_id": 5
+  },
+  {
+   "code": "S17B03",
+   "name": "Aisha Bello",
+   "phone": "585-555-0123",
+   "party_size": 4,
+   "date": "2026-10-17",
+   "time": "19:00",
+   "table_id": 6
+  },
+  {
+   "code": "S17B04",
+   "name": "Ethan Wu",
+   "phone": "585-555-0124",
+   "party_size": 5,
+   "date": "2026-10-17",
+   "time": "19:00",
+   "table_id": 7
+  },
+  {
+   "code": "S17B05",
+   "name": "Sofia Duarte",
+   "phone": "585-555-0125",
+   "party_size": 8,
+   "date": "2026-10-17",
+   "time": "19:00",
+   "table_id": 8
+  },
+  {
+   "code": "S17C01",
+   "name": "Noah Fischer",
+   "phone": "585-555-0131",
+   "party_size": 4,
+   "date": "2026-10-17",
+   "time": "19:30",
+   "table_id": 4
+  },
+  {
+   "code": "S17C02",
+   "name": "Emma Laurent",
+   "phone": "585-555-0132",
+   "party_size": 4,
+   "date": "2026-10-17",
+   "time": "19:30",
+   "table_id": 5
+  },
+  {
+   "code": "S17C03",
+   "name": "Ravi Kumar",
+   "phone": "585-555-0133",
+   "party_size": 3,
+   "date": "2026-10-17",
+   "time": "19:30",
+   "table_id": 6
+  },
+  {
+   "code": "S17C04",
+   "name": "Chloe Martin",
+   "phone": "585-555-0134",
+   "party_size": 6,
+   "date": "2026-10-17",
+   "time": "19:30",
+   "table_id": 7
+  },
+  {
+   "code": "S17C05",
+   "name": "Lucas Silva",
+   "phone": "585-555-0135",
+   "party_size": 7,
+   "date": "2026-10-17",
+   "time": "19:30",
+   "table_id": 8
+  },
+  {
+   "code": "T13R01",
+   "name": "Rachel Adams",
+   "phone": "585-555-0141",
+   "party_size": 2,
+   "date": "2026-10-13",
+   "time": "19:30",
+   "table_id": 1
+  },
+  {
+   "code": "T13K01",
+   "name": "Kevin Brooks",
+   "phone": "585-555-0144",
+   "party_size": 3,
+   "date": "2026-10-13",
+   "time": "18:30",
+   "table_id": 4
+  },
+  {
+   "code": "W14L01",
+   "name": "Laura Diaz",
+   "phone": "585-555-0143",
+   "party_size": 2,
+   "date": "2026-10-14",
+   "time": "19:00",
+   "table_id": 3,
+   "status": "cancelled"
+  }
+ ]
+}

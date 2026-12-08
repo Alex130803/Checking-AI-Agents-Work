@@ -1,0 +1,30 @@
+{% extends "messy/base.html" %}
+{% block topmsg %}{% if error %}<div class="topmsg" role="alert">{{ error }}</div>{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap">
+  <h1>Dine with us</h1>
+  <form class="panel" method="get" action="/messy/reserve">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div><label for="month">Month</label>
+        <select id="month" name="month">{% for m in months %}<option value="{{ loop.index }}" {% if loop.index == sel_month %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></div>
+      <div><label for="day">Day</label>
+        <select id="day" name="day">{% for d in range(1, 32) %}<option value="{{ d }}" {% if d == sel_day %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></div>
+      <div><label for="year">Year</label>
+        <select id="year" name="year">{% for y in [2026, 2027] %}<option value="{{ y }}" {% if y == sel_year %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></div>
+      <div><label for="party">Party</label>
+        <select id="party" name="party">{% for n in range(1, 9) %}<option value="{{ n }}" {% if n|string == sel_party|string %}selected{% endif %}>{{ n }}</option>{% endfor %}<option value="8+">8+</option></select></div>
+      <div><button class="btn" type="submit">Continue</button></div>
+    </div>
+  </form>
+  {% if slots %}
+  <div class="panel">
+    <p>{{ chosen.strftime('%A, %B %-d') }} · {{ sel_party }} guest(s)</p>
+    <div class="slots">
+      {% for s in slots %}<a class="{{ '' if s.free else 'full' }}" href="/messy/details?date={{ chosen.isoformat() }}&time={{ s.time }}&party={{ sel_party }}">{{ s.label }}</a>{% endfor %}
+    </div>
+    <p>Don't see your time?</p>
+    <a class="btn huge" href="/messy/waitlist">Join the waitlist</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

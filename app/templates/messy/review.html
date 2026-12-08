@@ -1,0 +1,22 @@
+{% extends "messy/base.html" %}
+{% block topmsg %}{% if error %}<div class="topmsg" role="alert">{{ error }}</div>{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="panel" style="text-align:center">
+    <h1 style="color:#9be29b">✓ You're almost done!</h1>
+    <p>{{ name }} · {{ party }} guest(s) · {{ date }} at {{ twelve(time) }}</p>
+  </div>
+  <div class="panel">
+    <h2>Make it special</h2>
+    <p>Add a bottle of our house Chianti ($32) or a birthday dessert plate ($12) to your table.</p>
+    <a class="btn huge" href="/messy/menu">Browse add-ons</a>
+  </div>
+  <form method="post" action="/messy/complete">
+    <input type="hidden" name="date" value="{{ date }}"><input type="hidden" name="time" value="{{ time }}">
+    <input type="hidden" name="party" value="{{ party }}"><input type="hidden" name="name" value="{{ name }}">
+    <input type="hidden" name="phone" value="{{ phone }}"><input type="hidden" name="email" value="{{ email }}">
+    <p class="tiny">By continuing you agree to our 24-hour cancellation policy.</p>
+    <button class="btn ghost" type="submit" style="font-size:12px;padding:6px 12px">Complete booking</button>
+  </form>
+</div>
+{% endblock %}

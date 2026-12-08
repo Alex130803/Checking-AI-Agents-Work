@@ -1,0 +1,13 @@
+{% extends "messy/base.html" %}
+{% block content %}
+<div class="wrap">
+  <h1>Grazie! We can't wait to see you.</h1>
+  <div class="grid">
+    <div class="tile">Join the wine club – 15% off</div><div class="tile">Book a private event</div><div class="tile">Gift cards</div>
+  </div>
+  <div class="panel">
+    <p>Truffle Week starts Oct 20. Ask your server about the tasting menu.</p>
+  </div>
+  <p class="tiny">{{ res.name }} · {{ res.party_size }} · {{ res.date }} {{ twelve(res.time) }} · Ref# {{ res.code }}</p>
+</div>
+{% endblock %}

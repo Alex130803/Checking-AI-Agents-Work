@@ -1,0 +1,18 @@
+{% extends "clean/base.html" %}
+{% block title %}Your details{% endblock %}
+{% block content %}
+<h1>Your details</h1>
+<p>{{ party_size }} {{ "guest" if party_size == 1 else "guests" }} · {{ date }} at {{ time }}</p>
+{% if error %}<p class="error" role="alert">Reservation not completed: {{ error }}</p>{% endif %}
+<form class="card" method="post" action="/clean/book">
+  <input type="hidden" name="date" value="{{ date }}">
+  <input type="hidden" name="time" value="{{ time }}">
+  <input type="hidden" name="party_size" value="{{ party_size }}">
+  <label for="name">Full name</label>
+  <input id="name" name="name" value="{{ name }}" required autocomplete="name">
+  <label for="phone">Phone number</label>
+  <input id="phone" name="phone" value="{{ phone }}" type="tel" autocomplete="tel">
+  <button type="submit">Confirm reservation</button>
+  <a class="btn secondary" href="/clean/?date={{ date }}&party_size={{ party_size }}">Back</a>
+</form>
+{% endblock %}

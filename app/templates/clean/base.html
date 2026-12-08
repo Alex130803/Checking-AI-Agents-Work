@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Reserve a table{% endblock %} – {{ sc.restaurant }}</title>
+  <style>
+    :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dadce0; --accent:#1a5d3a; --bg:#fafaf7; --err:#b3261e; }
+    * { box-sizing: border-box; }
+    body { margin:0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+    header { border-bottom:1px solid var(--line); background:#fff; }
+    header .wrap { display:flex; justify-content:space-between; align-items:center; }
+    header a { color:var(--ink); text-decoration:none; }
+    .wrap { max-width:640px; margin:0 auto; padding:16px; }
+    h1 { font-size:1.6rem; margin:.5em 0 .25em; }
+    .muted { color:var(--muted); }
+    form.card, .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin:16px 0; }
+    label { display:block; font-weight:600; margin:12px 0 4px; }
+    input, select { width:100%; padding:10px; font:inherit; border:1px solid var(--line); border-radius:6px; }
+    button, .btn { display:inline-block; margin-top:16px; padding:10px 18px; font:inherit; font-weight:600;
+      background:var(--accent); color:#fff; border:0; border-radius:6px; cursor:pointer; text-decoration:none; }
+    .btn.secondary { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+    .times { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; }
+    .times a { display:block; padding:8px 14px; border:1px solid var(--accent); border-radius:6px; color:var(--accent);
+      text-decoration:none; font-weight:600; }
+    .error { color:var(--err); background:#fdecea; border:1px solid #f5c2bd; padding:10px 12px; border-radius:6px; }
+    .ok { color:var(--accent); background:#e7f3ec; border:1px solid #b9dcc7; padding:10px 12px; border-radius:6px; }
+    dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; }
+    dt { color:var(--muted); } dd { margin:0; font-weight:600; }
+  </style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="/clean/"><strong>{{ sc.restaurant }}</strong></a>
+  <nav><a href="/clean/manage">Manage reservation</a> · <a href="/clean/find">Find my reservation</a></nav>
+</div></header>
+<main class="wrap">
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

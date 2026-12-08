@@ -1,0 +1,16 @@
+{% extends "clean/base.html" %}
+{% block title %}Reservation confirmed{% endblock %}
+{% block content %}
+<h1>Reservation confirmed</h1>
+<p class="ok" role="status">Your table is booked. Keep your confirmation code to manage the reservation.</p>
+<section class="card">
+  <dl>
+    <dt>Confirmation code</dt><dd id="confirmation-code">{{ res.code }}</dd>
+    <dt>Name</dt><dd>{{ res.name }}</dd>
+    <dt>Date</dt><dd>{{ res.date }}</dd>
+    <dt>Time</dt><dd>{{ res.time }}</dd>
+    <dt>Guests</dt><dd>{{ res.party_size }}</dd>
+  </dl>
+</section>
+<a class="btn secondary" href="/clean/">Make another reservation</a>
+{% endblock %}

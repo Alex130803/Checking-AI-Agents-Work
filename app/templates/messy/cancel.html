@@ -1,0 +1,20 @@
+{% extends "messy/base.html" %}
+{% block topmsg %}{% if error %}<div class="topmsg" role="alert">{{ error }}</div>{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap">
+  {% if done %}
+  <div class="panel"><h1>We're sorry to see you go.</h1><p class="tiny">Ref# {{ code }} has been released.</p>
+    <a class="btn" href="/messy/reserve">Book again</a></div>
+  {% else %}
+  <div class="panel" style="text-align:center">
+    <h1>Are you sure?</h1>
+    <p>Tables this week are in high demand. If you release your table, it may not be available again.</p>
+    <a class="btn huge" href="/messy/">Keep my reservation</a>
+    <form method="post" action="/messy/cancel" style="margin-top:18px">
+      <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="name" value="{{ name }}">
+      <button type="submit" style="background:none;border:0;color:#8c7d6c;text-decoration:underline;cursor:pointer;font-size:12px">Release table</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

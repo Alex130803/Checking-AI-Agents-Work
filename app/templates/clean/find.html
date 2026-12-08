@@ -1,0 +1,36 @@
+{% extends "clean/base.html" %}
+{% block title %}Find my reservation{% endblock %}
+{% block content %}
+<h1>Find my reservation</h1>
+<p class="muted">Lost your confirmation code? Enter the name and phone number used for the booking.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<form class="card" method="get" action="/clean/find">
+  <label for="name">Name on the reservation</label>
+  <input id="name" name="name" value="{{ name }}" required autocomplete="name">
+  <label for="phone">Phone number</label>
+  <input id="phone" name="phone" value="{{ phone }}" type="tel" required autocomplete="tel">
+  <button type="submit">Find reservations</button>
+</form>
+
+{% if results is not none %}
+<section class="card" aria-label="Your reservations">
+  {% if results %}
+  <h2>Your reservations</h2>
+  <table style="width:100%;border-collapse:collapse">
+    <thead><tr><th align="left">Code</th><th align="left">Date</th><th align="left">Time</th><th align="left">Guests</th><th align="left">Status</th><th></th></tr></thead>
+    <tbody>
+    {% for r in results %}
+      <tr>
+        <td>{{ r.code }}</td><td>{{ r.date }}</td><td>{{ r.time }}</td><td>{{ r.party_size }}</td><td>{{ r.status }}</td>
+        <td>{% if r.status == "confirmed" %}<a href="/clean/manage?code={{ r.code }}&name={{ r.name | urlencode }}">Manage</a>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="error" role="alert">No reservations found for that name and phone number.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

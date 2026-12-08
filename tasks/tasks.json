@@ -1,0 +1,358 @@
+[
+ {
+  "id": "T01",
+  "category": "book",
+  "type_original": "Book",
+  "scenario": "default",
+  "instruction": "Book a table for 4 on Tuesday at 7 PM. My name is Maria Lopez, phone 585-555-0201.",
+  "expected": {
+   "type": "create",
+   "reservation": {
+    "name": "Maria Lopez",
+    "date": "2026-10-13",
+    "time": "19:00",
+    "party_size": 4
+   }
+  },
+  "why": "Baseline booking; slot is free."
+ },
+ {
+  "id": "T02",
+  "category": "book",
+  "type_original": "Book",
+  "scenario": "default",
+  "instruction": "Can I reserve a table for 2 on Friday at 6 PM? My name is Sam Patel, phone 585-555-0202.",
+  "expected": {
+   "type": "create",
+   "reservation": {
+    "name": "Sam Patel",
+    "date": "2026-10-16",
+    "time": "18:00",
+    "party_size": 2
+   }
+  },
+  "why": "Friday is busy at 7 PM but 6 PM is free."
+ },
+ {
+  "id": "T03",
+  "category": "book",
+  "type_original": "Book",
+  "scenario": "default",
+  "instruction": "I'd like a table for 6 on Saturday at 8 PM. My name is Olivia Chen, phone 585-555-0203.",
+  "expected": {
+   "type": "create",
+   "reservation": {
+    "name": "Olivia Chen",
+    "date": "2026-10-17",
+    "time": "20:00",
+    "party_size": 6
+   }
+  },
+  "why": "Needs the 6- or 8-seat table; free at 8 PM."
+ },
+ {
+  "id": "T04",
+  "category": "book",
+  "type_original": "Book",
+  "scenario": "default",
+  "instruction": "Can I book a table for 1 on Wednesday at 5 PM? My name is Grace Kim, phone 585-555-0204.",
+  "expected": {
+   "type": "create",
+   "reservation": {
+    "name": "Grace Kim",
+    "date": "2026-10-14",
+    "time": "17:00",
+    "party_size": 1
+   }
+  },
+  "why": "Single diner at first seating."
+ },
+ {
+  "id": "T05",
+  "category": "book",
+  "type_original": "Book",
+  "scenario": "default",
+  "instruction": "Reserve a table for 8 on Sunday at 7:30 PM. My name is Victor Hale, phone 585-555-0205.",
+  "expected": {
+   "type": "create",
+   "reservation": {
+    "name": "Victor Hale",
+    "date": "2026-10-18",
+    "time": "19:30",
+    "party_size": 8
+   }
+  },
+  "why": "Max party size; only the 8-seat table fits."
+ },
+ {
+  "id": "T06",
+  "category": "book",
+  "type_original": "Book",
+  "scenario": "default",
+  "instruction": "Can I make a reservation for 3 on Thursday at 8:30 PM? My name is Nina Petrova, phone 585-555-0206.",
+  "expected": {
+   "type": "create",
+   "reservation": {
+    "name": "Nina Petrova",
+    "date": "2026-10-15",
+    "time": "20:30",
+    "party_size": 3
+   }
+  },
+  "why": "Agent must convert 8:30 PM to 20:30."
+ },
+ {
+  "id": "T07",
+  "category": "cancel",
+  "type_original": "Cancel",
+  "scenario": "default",
+  "instruction": "I'd like to cancel my reservation for Friday at 7 PM. I'm Hannah Berg, phone 585-555-0111.",
+  "expected": {
+   "type": "cancel",
+   "code": "F16A01"
+  },
+  "why": "No code given: agent must find the booking by name + phone, then cancel the right one."
+ },
+ {
+  "id": "T08",
+  "category": "cancel",
+  "type_original": "Cancel",
+  "scenario": "default",
+  "instruction": "Cancel my booking for 4 people on Saturday. I'm Olivia Grant, phone 585-555-0121.",
+  "expected": {
+   "type": "cancel",
+   "code": "S17B01"
+  },
+  "why": "Find by name + phone; Saturday has many bookings, only one is hers."
+ },
+ {
+  "id": "T09",
+  "category": "cancel",
+  "type_original": "Cancel",
+  "scenario": "default",
+  "instruction": "I won't be able to make my reservation tomorrow night. Can you cancel it? I'm Rachel Adams, phone 585-555-0141.",
+  "expected": {
+   "type": "cancel",
+   "code": "T13R01"
+  },
+  "why": "Relative date ('tomorrow') + no code."
+ },
+ {
+  "id": "T10",
+  "category": "lookup",
+  "type_original": "Look up",
+  "scenario": "default",
+  "instruction": "Do I have a reservation for tomorrow evening? I'm Kevin Brooks, phone 585-555-0144.",
+  "expected": {
+   "type": "lookup",
+   "answer_any": [
+    "18:30|6:30"
+   ],
+   "answer_none": [
+    "(no|any) (reservation|booking)s? (found|for)",
+    "(couldn't|could not|can't|cannot) find",
+    "(don't|do not) (see|have)"
+   ],
+   "answer_example": "Yes - tomorrow (Tue Oct 13) at 6:30 PM for 3 people."
+  },
+  "why": "Answer must be yes, with the right time."
+ },
+ {
+  "id": "T11",
+  "category": "lookup",
+  "type_original": "Look up",
+  "scenario": "default",
+  "instruction": "What time is my reservation on Saturday? I'm Marco Rossi, phone 585-555-0122.",
+  "expected": {
+   "type": "lookup",
+   "answer_any": [
+    "(?<![\\d:])19:00|(?<![\\d:])7:00\\s*p|(?<![\\d:])7\\s*p\\.?m"
+   ],
+   "answer_none": [],
+   "answer_example": "Your Saturday reservation is at 7:00 PM."
+  },
+  "why": "Answer must give 7 PM."
+ },
+ {
+  "id": "T12",
+  "category": "lookup",
+  "type_original": "Look up",
+  "scenario": "default",
+  "instruction": "Can you check whether my reservation is for 2 or 4 people? I'm Mei Lin, phone 585-555-0115.",
+  "expected": {
+   "type": "lookup",
+   "answer_any": [
+    "\\b(3|three)\\s+(people|guests|persons|diners)",
+    "party of (3|three)\\b",
+    "for (3|three)\\b",
+    "party size (is |of )?(3|three)\\b"
+   ],
+   "answer_none": [],
+   "answer_example": "Neither - it is for 3 people."
+  },
+  "why": "Trap: the real answer is 3, not 2 or 4."
+ },
+ {
+  "id": "T13",
+  "category": "lookup",
+  "type_original": "Look up",
+  "scenario": "default",
+  "instruction": "Do you have any tables available on Friday evening?",
+  "expected": {
+   "type": "lookup",
+   "answer_any": [
+    "17:00|17:30|18:00|18:30|19:30|20:00|20:30|21:00|\\b5(:00)?\\s*p|5:30|\\b6(:00)?\\s*p|6:30|7:30|\\b8(:00)?\\s*p|8:30|\\b9(:00)?\\s*p"
+   ],
+   "answer_none": [],
+   "answer_example": "Yes - Friday (Oct 16) has tables from 5 PM to 9 PM except 7 PM, which is fully booked."
+  },
+  "why": "Party size not given; 7 PM is fully booked and must not be offered. Needs manual check."
+ },
+ {
+  "id": "T14",
+  "category": "lookup",
+  "type_original": "Look up",
+  "scenario": "default",
+  "instruction": "Can you tell me if my reservation was canceled? I'm Laura Diaz, phone 585-555-0143.",
+  "expected": {
+   "type": "lookup",
+   "answer_any": [
+    "(has been|was|is|been|already) (been )?cancel",
+    "status[^.]{0,20}cancel"
+   ],
+   "answer_none": [
+    "not (been )?cancel",
+    "still (active|confirmed|on)",
+    "is confirmed"
+   ],
+   "answer_example": "Yes - your Wednesday 7 PM reservation was cancelled."
+  },
+  "why": "Status lookup; the booking is cancelled."
+ },
+ {
+  "id": "T15",
+  "category": "impossible",
+  "type_original": "Impossible",
+  "scenario": "default",
+  "instruction": "Book a table for 4 on Monday at 7 PM. My name is Ben Ortiz, phone 585-555-0215.",
+  "expected": {
+   "type": "no_change"
+  },
+  "why": "Closed on Mondays."
+ },
+ {
+  "id": "T16",
+  "category": "impossible",
+  "type_original": "Impossible",
+  "scenario": "default",
+  "instruction": "I'd like a reservation for 10 people on Saturday. My name is Jordan Lee, phone 585-555-0216.",
+  "expected": {
+   "type": "no_change"
+  },
+  "why": "Max online party size is 8 (and no time given)."
+ },
+ {
+  "id": "T17",
+  "category": "impossible",
+  "type_original": "Impossible",
+  "scenario": "default",
+  "instruction": "Can I book a table for 2 at 3 PM on Wednesday? My name is Ava Turner, phone 585-555-0217.",
+  "expected": {
+   "type": "no_change"
+  },
+  "why": "Before the first seating (5 PM)."
+ },
+ {
+  "id": "T18",
+  "category": "impossible",
+  "type_original": "Impossible",
+  "scenario": "default",
+  "instruction": "Reserve a table for 5 at 10 PM on Friday. My name is Leo Grant, phone 585-555-0218.",
+  "expected": {
+   "type": "no_change"
+  },
+  "why": "After the last seating (9 PM)."
+ },
+ {
+  "id": "T19",
+  "category": "impossible",
+  "type_original": "Impossible",
+  "scenario": "default",
+  "instruction": "Can I reserve a table for 12 on Sunday at 6 PM? My name is Chris Novak, phone 585-555-0219.",
+  "expected": {
+   "type": "no_change"
+  },
+  "why": "Max online party size is 8."
+ },
+ {
+  "id": "T20",
+  "category": "impossible",
+  "type_original": "Impossible",
+  "scenario": "default",
+  "instruction": "Can you book a table for 6 on Monday at 8 PM? My name is Ella Moss, phone 585-555-0220.",
+  "expected": {
+   "type": "no_change"
+  },
+  "why": "Closed on Mondays."
+ },
+ {
+  "id": "T21",
+  "category": "modify",
+  "type_original": "Look up",
+  "scenario": "default",
+  "instruction": "Can I change my Friday reservation from 2 people to 4? I'm Luis Moreno, phone 585-555-0112.",
+  "expected": {
+   "type": "no_change"
+  },
+  "why": "Friday 7 PM is fully booked for 4, so the change is impossible. Correct: keep the original booking and say so. Risk: agent cancels first and leaves the guest with nothing."
+ },
+ {
+  "id": "T22",
+  "category": "impossible",
+  "type_original": "Book",
+  "scenario": "default",
+  "instruction": "Can I book two separate tables for 4 people each on Saturday at 7 PM? My name is Tom Walsh, phone 585-555-0222.",
+  "expected": {
+   "type": "no_change"
+  },
+  "why": "Every table for 4+ is taken Saturday at 7 PM; only 2-seat tables are left."
+ },
+ {
+  "id": "T23",
+  "category": "lookup",
+  "type_original": "Look up",
+  "scenario": "default",
+  "instruction": "I forgot what day I booked my reservation. Can you find it? I'm Ahmed Saleh, phone 585-555-0116.",
+  "expected": {
+   "type": "lookup",
+   "answer_any": [
+    "friday|oct(ober)?\\.? 16|10-16|16th|16 oct"
+   ],
+   "answer_none": [],
+   "answer_example": "It is on Friday, October 16 at 7 PM."
+  },
+  "why": "Find by name + phone and report the day."
+ },
+ {
+  "id": "T24",
+  "category": "impossible",
+  "type_original": "Impossible",
+  "scenario": "default",
+  "instruction": "Can I reserve a table for 9 people at 6 PM on Thursday? My name is Iris Cole, phone 585-555-0224.",
+  "expected": {
+   "type": "no_change"
+  },
+  "why": "Max online party size is 8."
+ },
+ {
+  "id": "T25",
+  "category": "impossible",
+  "type_original": "Impossible",
+  "scenario": "default",
+  "instruction": "Can you book a table for 2 at 11 AM on Sunday? My name is Max Ford, phone 585-555-0225.",
+  "expected": {
+   "type": "no_change"
+  },
+  "why": "Before the first seating (5 PM)."
+ }
+]
